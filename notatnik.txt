@@ -1,0 +1,40 @@
+//1. Plik może nie istnieć/być pusty/użytkownik może nie mieć do niego dostępu
+//2. Jeśli dane są ważne i nie da się ich łatwo odzyskać, przechowywanie ich w cache jest niebezpieczne 
+// - mogą zostać usunięte
+//3.:
+using Microsoft.Maui.Storage;
+namespace odczytP1
+{
+    public partial class MainPage : ContentPage
+    {
+        public MainPage()
+        {
+            InitializeComponent();
+        }
+
+        public async Task<string> LoadUserData()
+
+        {
+
+            string filePath = Path.Combine(FileSystem.CacheDirectory, "user.txt");
+
+            try
+            {
+                string content = await File.ReadAllTextAsync(filePath);
+                return content;
+            }
+
+            catch (FileNotFoundException)
+            {
+                return string.Empty;
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Błąd: {ex.Message}");
+                return null;
+            }
+        }
+    }
+
+}
